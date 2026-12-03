@@ -1,0 +1,808 @@
+
+/* ========================================
+   SUJAY.DEV - CLEAN WHITE THEME
+======================================== */
+
+.portfolio-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffffff;
+  color: #222222;
+}
+
+/* DESKTOP HINT */
+
+.desktop-hint {
+  position: absolute;
+  z-index: 3;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 17px;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .75);
+  color: #555;
+  font-size: 11px;
+  letter-spacing: .3px;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+
+/* PORTRAIT AURA */
+
+.portrait-aura {
+  position: absolute;
+  z-index: 0;
+  width: min(750px, 75vw);
+  height: min(750px, 75vw);
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+  filter: none;
+  pointer-events: none;
+}
+
+/* CENTERED CLICKABLE PORTRAIT */
+
+.portrait {
+  position: absolute;
+  z-index: 2;
+  width: min(1250px, 110vw);
+  height: 115vh;
+  left: 50%;
+  top: 60%;
+  object-fit: contain;
+  object-position: center bottom;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .12));
+  pointer-events: auto;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* DESKTOP ICON LAYOUT */
+
+.desktop-icons {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.desktop-app {
+  position: absolute;
+  width: 92px;
+  min-height: 110px;
+  padding: 8px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #222;
+  cursor: default;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desktop-app:hover,
+.desktop-app.is-active {
+  background: rgba(0, 0, 0, .045);
+  border-color: rgba(0, 0, 0, .12);
+}
+
+.desktop-app.is-dragging {
+  opacity: .85;
+}
+
+/* APP ICONS */
+
+.app-icon-art {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex: 0 0 82px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .85);
+  box-shadow:
+          0 9px 20px rgba(0, 0, 0, .08),
+          inset 0 1px 2px rgba(255, 255, 255, .8);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.app-icon-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 2px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.desktop-app:hover .app-icon-art {
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 15px 27px rgba(0, 0, 0, .13);
+}
+
+.desktop-app.is-dragging .app-icon-art {
+  transform: scale(1.09) rotate(-3deg);
+}
+
+.app-label {
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 0, 0, .08);
+  border-radius: 7px;
+  background: rgba(0, 0, 0, .55);
+  color: white;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* SOCIAL DOCK */
+
+.social-dock {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .8);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(18px);
+}
+
+.social {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.social:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 7px 16px rgba(0, 0, 0, .17);
+}
+
+.social svg {
+  width: 24px;
+  height: 24px;
+}
+
+.social-github {
+  border-radius: 50%;
+  background: #111;
+}
+
+.social-linkedin {
+  background: #087bb8;
+}
+
+.social-instagram {
+  background: linear-gradient(135deg, #673ab7, #e1306c, #ff9a36);
+}
+
+.social-email {
+  background: #fff;
+  color: #222;
+}
+
+/* APP WINDOWS */
+
+.app-window {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  left: 50%;
+  width: min(500px, calc(100vw - 35px));
+  max-height: min(570px, calc(100vh - 130px));
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .97);
+  color: #222;
+  box-shadow: 0 25px 75px rgba(0, 0, 0, .18);
+  backdrop-filter: blur(20px);
+}
+
+.window-titlebar {
+  height: 44px;
+  padding: 0 13px;
+  display: grid;
+  grid-template-columns: 65px 1fr 65px;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  background: #f5f5f5;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.window-controls button,
+.window-maximize {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+}
+
+.window-close {
+  background: #ff6058;
+  cursor: pointer;
+}
+
+.window-minimize {
+  background: #ffbd2e;
+  cursor: pointer;
+}
+
+.window-maximize {
+  background: #28c840;
+}
+
+.window-title {
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.window-content {
+  max-height: calc(min(570px, 100vh - 130px) - 44px);
+  padding: 27px;
+  overflow-y: auto;
+}
+
+.window-content h2 {
+  margin: 4px 0 8px;
+  color: #222;
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #168b9b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.lead {
+  margin: 0 0 23px;
+  color: #687078;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* SKILLS */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.skill-group,
+.project-item,
+.empty-panel,
+.education-item,
+.resume-item {
+  padding: 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.skill-group h3,
+.project-item h3,
+.empty-panel h3,
+.education-item h3,
+.resume-item h3 {
+  margin: 0 0 11px;
+  color: #222;
+  font-size: 13px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pills span {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #eeeeee;
+  color: #444;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* PROJECTS */
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.project-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.project-item p,
+.empty-panel p,
+.education-item p,
+.resume-item p {
+  margin: 0 0 11px;
+  color: #687078;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.status {
+  flex-shrink: 0;
+  padding: 5px 7px;
+  border-radius: 5px;
+  background: #e8f5ed;
+  color: #28734a;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* EDUCATION AND RESUME */
+
+.education-item,
+.resume-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.education-symbol,
+.resume-symbol {
+  font-size: 27px;
+}
+
+.resume-item > div {
+  flex: 1;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.resume-actions a {
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #222;
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* MINIMIZED WINDOW */
+
+.restore-window {
+  position: absolute;
+  z-index: 30;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .9);
+  color: #333;
+  backdrop-filter: blur(15px);
+  cursor: pointer;
+}
+
+/* BLACK HOLE LOADER
+   From Uiverse.io by BlackisPlay
+   https://uiverse.io/BlackisPlay/nervous-panda-86
+   MIT License, Copyright (c) BlackisPlay (BlackisPlay)
+*/
+
+.blackhole-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #eeeeee, #ffffff);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.blackhole-loader-overlay.loader-fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.blackhole-loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.blackhole-planets {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1500px;
+}
+
+.blackhole-trail {
+  position: absolute;
+  outline: solid rgb(130, 130, 130) 1px;
+  border-radius: 50%;
+}
+
+.blackhole-trail::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.blackhole-trail-1::after {
+  background: rgb(213, 213, 120);
+}
+
+.blackhole-trail-2::after {
+  background: rgb(115, 174, 231);
+}
+
+.blackhole-trail-3::after {
+  background: rgb(180, 73, 49);
+}
+
+.blackhole-trail-1 {
+  width: 120px;
+  height: 120px;
+  animation: bh-trails-1 4s infinite;
+}
+
+.blackhole-trail-2 {
+  width: 170px;
+  height: 170px;
+  animation: bh-trails-2 4s infinite;
+}
+
+.blackhole-trail-3 {
+  width: 220px;
+  height: 220px;
+  animation: bh-trails-3 4s infinite;
+}
+
+@keyframes bh-trails-1 {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(360deg); width: 120px; height: 120px; }
+  50%, 90% { width: 0; height: 0; }
+  100% { width: 120px; height: 120px; }
+}
+
+@keyframes bh-trails-2 {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(250deg); width: 170px; height: 170px; }
+  50%, 90% { width: 0; height: 0; }
+  100% { width: 170px; height: 170px; }
+}
+
+@keyframes bh-trails-3 {
+  0% { transform: rotate(0deg); }
+  40% { transform: rotate(170deg); width: 220px; height: 220px; }
+  50%, 90% { width: 0; height: 0; }
+  100% { width: 220px; height: 220px; }
+}
+
+.blackhole-star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgb(40, 160, 200);
+  transform: translate(-50%, -50%);
+  animation: bh-bouncing-star 4s infinite;
+}
+
+.blackhole-star-shadow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgb(40, 160, 200);
+  transform: translate(-50%, 100%);
+  filter: blur(5px);
+  opacity: .3;
+  animation: bh-shadow 4s infinite;
+}
+
+@keyframes bh-bouncing-star {
+  0%, 20%, 40% {
+    transform: translate(-50%, -50%);
+    width: 50px;
+    height: 50px;
+  }
+
+  10%, 30% {
+    transform: translate(-50%, -30%);
+  }
+
+  50%, 90% {
+    width: 0;
+    height: 0;
+  }
+
+  100% {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@keyframes bh-shadow {
+  0%, 20%, 40% { opacity: .1; }
+  10%, 30% { opacity: .4; }
+  50%, 90% { opacity: 0; }
+  100% { opacity: .1; }
+}
+
+.blackhole-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  outline: #28a0c8 solid 5px;
+  border-radius: 50%;
+  background: black;
+  transform: translate(-50%, -50%);
+  animation: bh-bouncing-hole 4s infinite;
+}
+
+@keyframes bh-bouncing-hole {
+  0%, 40%, 100% {
+    width: 0;
+    height: 0;
+  }
+
+  50%, 90% {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.blackhole-disk {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(70deg);
+  animation: bh-disk 4s infinite;
+}
+
+.blackhole-disk-1 {
+  width: 68px;
+  height: 68px;
+  clip-path: inset(50% 0 0 0);
+  border: black 10px solid;
+}
+
+.blackhole-disk-2 {
+  width: 70px;
+  height: 70px;
+  clip-path: inset(0 0 50% 0);
+  border: rgb(80, 160, 210) 10px solid;
+  transform: translate(-50%, -50%) rotateX(55deg);
+}
+
+@keyframes bh-disk {
+  0%, 40%, 100% {
+    width: 0;
+    height: 0;
+    border-width: 0;
+  }
+
+  50%, 90% {
+    width: 88px;
+    height: 88px;
+    border-width: 18px;
+  }
+}
+
+.blackhole-planet {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  animation: bh-planet 4s infinite;
+}
+
+@keyframes bh-planet {
+  0%, 50% {
+    opacity: 0;
+    transform: translate(0, 0);
+    z-index: 1;
+  }
+
+  58% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(100px, 40px);
+    z-index: 1;
+  }
+
+  71% {
+    z-index: 0;
+  }
+
+  90% {
+    z-index: 0;
+    opacity: 1;
+    transform: translate(-10px, 70px);
+  }
+
+  100% {
+    transform: translate(-10px, 70px);
+    opacity: 0;
+  }
+}
+
+.blackhole-loader-title {
+  margin: 18px 0 6px;
+  color: #222;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.blackhole-loader-subtitle {
+  margin: 0;
+  color: rgba(0, 0, 0, .55);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .desktop-hint {
+    top: 15px;
+    font-size: 9px;
+  }
+
+  .portrait {
+    width: 90vw;
+    height: 75vh;
+    top: 51%;
+  }
+
+  .portrait-aura {
+    width: 95vw;
+    height: 95vw;
+  }
+
+  .desktop-app {
+    width: 76px;
+    min-height: 96px;
+  }
+
+  .app-icon-art {
+    width: 62px;
+    height: 62px;
+    flex-basis: 62px;
+  }
+
+  .app-label {
+    font-size: 10px;
+  }
+
+  .social-dock {
+    bottom: 13px;
+    gap: 7px;
+    padding: 7px 10px;
+  }
+
+  .social {
+    width: 39px;
+    height: 39px;
+  }
+
+  .social svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .skill-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .window-content {
+    padding: 19px;
+  }
+
+  .blackhole-planets {
+    transform: scale(.85);
+  }
+}
+
+@media (max-width: 380px) {
+  .desktop-app {
+    width: 68px;
+  }
+
+  .app-icon-art {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .blackhole-planets {
+    transform: scale(.72);
+  }
+}
