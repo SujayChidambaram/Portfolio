@@ -284,6 +284,7 @@ function WindowContent({ id }) {
                             B.Tech — Artificial Intelligence &amp; Data Science
                         </h3>
                         <p>Mahendra Engineering College</p>
+                        <p>CGPA : 8.56</p>
                         <p>Third Year · Expected Graduation: 2028</p>
                     </div>
                 </div>
