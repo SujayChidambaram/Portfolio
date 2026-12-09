@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
@@ -381,7 +382,6 @@ export default function App() {
     const [windowPosition, setWindowPosition] = useState(null);
     const [minimized, setMinimized] = useState(false);
 
-    // Portrait sequence: Yellow → Green → Iron Man
     const portraitPhotos = [
         "/Sj-Yellow.png",
         "/Sj-Green.png",
@@ -447,6 +447,12 @@ export default function App() {
     }
 
     function startAppDrag(event, app) {
+        // Mobile: disable dragging. Tapping still opens the app.
+        if (window.innerWidth <= 700) {
+            setTopIcon(app.id);
+            return;
+        }
+
         if (event.button !== 0) return;
 
         event.stopPropagation();
@@ -576,6 +582,9 @@ export default function App() {
             return;
         }
 
+        // No window dragging on touch devices.
+        if (window.innerWidth <= 700) return;
+
         const windowElement =
             event.currentTarget.closest(".app-window");
 
@@ -665,7 +674,6 @@ export default function App() {
 
                 <div className="portrait-aura" />
 
-                {/* Click portrait to change photo */}
                 <img
                     className="portrait"
                     src={portraitPhotos[portraitIndex]}
@@ -742,7 +750,7 @@ export default function App() {
                     <section
                         className="app-window"
                         style={
-                            windowPosition
+                            windowPosition && window.innerWidth > 700
                                 ? {
                                     left: windowPosition.x,
                                     top: windowPosition.y,
